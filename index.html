@@ -392,7 +392,38 @@
   </footer>
 
   <script>
-    // JS added in Task 8
+    (function () {
+      const navbar    = document.getElementById('navbar');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks  = document.getElementById('navLinks');
+
+      // Navbar darkens after 80px scroll
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 80) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      // Hamburger toggle
+      hamburger.addEventListener('click', function () {
+        const isOpen = hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      // Close menu when nav link clicked
+      navLinks.querySelectorAll('.nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          hamburger.classList.remove('open');
+          navLinks.classList.remove('open');
+          hamburger.setAttribute('aria-label', '開啟選單');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
   </script>
 </body>
 </html>
