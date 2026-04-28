@@ -148,7 +148,7 @@ a:focus-visible, button:focus-visible {
     gap: 3rem;
     z-index: -1;
   }
-  .nav-links.open   { display: flex; }
+  .nav-links.open   { display: flex; z-index: 999; }
   .nav-link         { font-size: 1.5rem; }
   .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .hamburger.open span:nth-child(2) { opacity: 0; }
